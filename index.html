@@ -1,406 +1,485 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pidz Store | Official Portal & Layanan UID Cantik</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'shimmer': 'shimmer 2.5s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>VYNOX — Official Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Inter,sans-serif;
+ color:#fff;
+ background:#090909;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.background{
+ position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 50% 10%,#454545 0%,transparent 45%),
+ radial-gradient(ellipse at 90% 80%,#252525 0%,transparent 40%),
+ linear-gradient(145deg,#171717,#080808 65%,#1c1c1c);
+}
+.noise{
+ position:fixed;inset:0;z-index:-1;opacity:.035;
+ pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+nav{
+ height:75px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 7%;border-bottom:1px solid #ffffff12;
+ backdrop-filter:blur(15px);
+ position:sticky;top:0;z-index:10;
+ background:#0b0b0bd9;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:4px}
+.logo span{color:#929292}
+.nav-right{font-size:12px;color:#e5e5e5;font-weight:600;letter-spacing:1.2px}
+.hero{
+ min-height:680px;padding:85px 20px 100px;
+ display:flex;flex-direction:column;align-items:center;text-align:center;
+ justify-content:center;position:relative;
+}
+.app-icon{
+ width:145px;height:145px;border-radius:35px;
+ object-fit:cover;
+ box-shadow:0 20px 70px #000,0 0 40px #ffffff16;
+ border:1px solid #ffffff30;
+}
+.version{
+ margin-top:30px;border:1px solid #ffffff25;
+ background:#ffffff0c;padding:9px 17px;
+ border-radius:50px;font-size:11px;color:#bbb;
+ letter-spacing:2px;
+}
+.hero-dev{
+ margin-top:12px;font-size:13px;color:#e5e5e5;
+ font-weight:600;letter-spacing:1px;
+}
+h1{
+ font-size:clamp(55px,12vw,105px);
+ font-weight:900;letter-spacing:-6px;
+ margin-top:17px;
+ background:linear-gradient(180deg,#fff,#888);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;
+}
+.tagline{font-size:13px;letter-spacing:5px;color:#999;margin-top:5px}
+.hero-desc{
+ max-width:490px;color:#999;font-size:14px;
+ line-height:1.9;margin-top:28px;
+}
+.download{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:12px;margin-top:35px;
+ padding:17px 34px;border-radius:13px;
+ background:linear-gradient(135deg,#fff,#bcbcbc);
+ color:#111;font-size:14px;font-weight:800;
+ box-shadow:0 10px 40px #ffffff15;
+ transition:.3s;
+}
+.download:hover{transform:translateY(-5px);box-shadow:0 15px 45px #ffffff30}
+.download svg{width:19px;height:19px}
+.small-note{font-size:10px;color:#666;margin-top:15px}
+.scroll{
+ position:absolute;bottom:30px;color:#777;
+ font-size:10px;letter-spacing:3px;
+ animation:fade 2s infinite;
+ display:inline-flex;align-items:center;gap:6px;
+}
+.scroll svg{width:13px;height:13px}
+@keyframes fade{50%{opacity:.35}}
+section{padding:90px 8%;max-width:1100px;margin:auto}
+.section-label{
+ color:#777;font-size:10px;letter-spacing:4px;
+ text-transform:uppercase;margin-bottom:18px;
+}
+.section-title{font-size:clamp(28px,5vw,43px);font-weight:800;letter-spacing:-1.5px}
+.section-desc{font-size:14px;color:#999;line-height:2;margin-top:22px;max-width:750px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#ffffff25,transparent)}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-top:38px;
+}
+.feature{
+ border:1px solid #ffffff15;
+ background:linear-gradient(145deg,#ffffff0d,#ffffff03);
+ border-radius:18px;padding:25px 20px;
+ transition:.3s;
+}
+.feature:hover{transform:translateY(-7px);background:#ffffff12;border-color:#777}
+.feature-icon{
+ width:44px;height:44px;border-radius:12px;
+ background:#ffffff0d;border:1px solid #ffffff18;
+ display:flex;align-items:center;justify-content:center;
+ margin-bottom:20px;color:#f0f0f0;
+}
+.feature-icon svg{width:22px;height:22px}
+.feature h3{font-size:14px;margin-bottom:10px}
+.feature p{font-size:11px;color:#888;line-height:1.8}
+.about-card{
+ border:1px solid #ffffff17;border-radius:22px;
+ padding:30px;background:linear-gradient(135deg,#242424,#101010);
+ margin-top:35px;
+}
+.about-card p{font-size:13px;line-height:2;color:#aaa}
+.info{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:25px;
+}
+.info-item{
+ background:#ffffff08;padding:17px;border-radius:12px;
+ border:1px solid #ffffff0d;
+}
+.info-item small{color:#777;font-size:10px;display:block;margin-bottom:8px}
+.info-item strong{font-size:12px}
+.developer{
+ display:flex;align-items:center;gap:20px;
+ border:1px solid #ffffff18;padding:25px;
+ border-radius:18px;margin-top:30px;
+ background:#ffffff08;
+}
+.avatar{
+ width:68px;height:68px;border-radius:50%;
+ object-fit:cover;flex-shrink:0;
+ border:1px solid #ffffff30;
+ background:#1a1a1a;
+}
+.developer h3{font-size:16px}
+.developer p{font-size:11px;color:#888;margin-top:7px}
+.social{
+ display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+ font-size:11px;color:#ddd;border-bottom:1px solid #777;
+ padding-bottom:4px;
+}
+.social svg{width:13px;height:13px}
+.community{
+ text-align:center;padding:60px 25px;
+ border:1px solid #ffffff18;border-radius:23px;
+ background:linear-gradient(135deg,#292929,#111);
+ margin-top:30px;
+}
+.community-icon{
+ width:52px;height:52px;border-radius:14px;
+ background:#ffffff0f;border:1px solid #ffffff1f;
+ display:inline-flex;align-items:center;justify-content:center;
+ margin-bottom:18px;color:#fff;
+}
+.community-icon svg{width:26px;height:26px}
+.community h2{font-size:25px}
+.community p{font-size:12px;color:#999;line-height:1.8;margin-top:15px}
+.community a{
+ display:inline-flex;align-items:center;gap:8px;margin-top:25px;
+ padding:14px 23px;border-radius:10px;
+ background:#fff;color:#111;font-size:11px;font-weight:800;
+ transition:.3s;
+}
+.community a svg{width:14px;height:14px}
+.community a:hover{transform:scale(1.05)}
+footer{
+ border-top:1px solid #ffffff15;
+ padding:35px 20px;text-align:center;
+ color:#666;font-size:10px;line-height:2;
+}
+footer strong{color:#ddd;letter-spacing:3px;font-size:16px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+ nav{padding:0 6%;height:65px}
+ .hero{min-height:650px}
+ .features{grid-template-columns:1fr 1fr}
+ .feature{padding:20px 15px}
+ section{padding:70px 7%}
+ .info{grid-template-columns:1fr}
+ .developer{align-items:flex-start}
+}
+@media(max-width:380px){
+ .features{grid-template-columns:1fr}
+ h1{letter-spacing:-3px}
+}
+</style>
 </head>
-<body class="bg-[#090514] text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-fuchsia-500 selection:text-white flex flex-col justify-between">
 
-    <!-- Background Ambient Glows (Cyberpunk Purple Neon) -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <!-- Top Left Glow -->
-        <div class="absolute -top-32 -left-32 w-80 h-80 sm:w-[500px] sm:h-[500px] bg-purple-600/25 rounded-full blur-[110px] animate-pulse-slow"></div>
-        <!-- Bottom Right Glow -->
-        <div class="absolute -bottom-32 -right-32 w-80 h-80 sm:w-[500px] sm:h-[500px] bg-fuchsia-600/20 rounded-full blur-[120px] animate-pulse-slow"></div>
-        <!-- Center Subtle Glow -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-96 sm:h-96 bg-indigo-600/15 rounded-full blur-[100px]"></div>
-        <!-- Grid Pattern Overlay -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#8b5cf612_1px,transparent_1px),linear-gradient(to_bottom,#8b5cf612_1px,transparent_1px)] bg-[size:32px_32px]"></div>
-    </div>
+<body>
+<div class="background"></div>
+<div class="noise"></div>
 
-    <!-- Top Floating Action Bar (Share Button & Operational Status) -->
-    <header class="relative z-10 w-full max-w-xl mx-auto px-4 pt-5 sm:pt-8 flex items-center justify-between">
-        <!-- Operational Status Pill -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/70 border border-emerald-500/30 backdrop-blur-md shadow-lg shadow-emerald-950/20">
-            <span class="relative flex h-2.5 w-2.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span id="status-text" class="text-xs font-semibold text-emerald-300 tracking-wide">Online • Fast Respon</span>
-        </div>
+<nav>
+ <div class="logo">VY<span>NOX</span></div>
+ <a class="nav-right" href="#developer">DEV: DAVID (PIDZ)</a>
+</nav>
 
-        <!-- Share Page Button -->
-        <button onclick="sharePortal()" aria-label="Bagikan Halaman" class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/50 backdrop-blur-md text-xs font-medium text-slate-300 hover:text-white transition-all duration-200 active:scale-95">
-            <i data-lucide="share-2" class="w-3.5 h-3.5 text-purple-400 group-hover:scale-110 transition-transform"></i>
-            <span>Bagikan</span>
-        </button>
-    </header>
+<header class="hero">
+ <img class="app-icon"
+ src="https://cdn.phototourl.com/anon/2026-12-28-20e38de4-87b9-4c38-aff0-f630324cd6f1.jpg"
+ alt="Vynox Application Icon">
 
-    <!-- Main Portal Container -->
-    <main class="relative z-10 w-full max-w-xl mx-auto px-4 py-6 sm:py-8 flex-1 flex flex-col justify-center">
-        
-        <!-- Profile / Brand Section -->
-        <section class="text-center mb-8">
-            <!-- Avatar / Logo Container with Neon Ring -->
-            <div class="relative inline-block mb-4 animate-float">
-                <div class="absolute -inset-1 bg-gradient-to-tr from-purple-600 via-fuchsia-500 to-indigo-500 rounded-full blur opacity-75"></div>
-                <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#130b29] border-2 border-purple-400/50 flex items-center justify-center shadow-2xl overflow-hidden">
-                    <!-- Custom Futuristic PS Monogram & Crown SVG -->
-                    <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="neonGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#C084FC"/>
-                                <stop offset="50%" stop-color="#E879F9"/>
-                                <stop offset="100%" stop-color="#818CF8"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Crown Accent -->
-                        <path d="M20 18L26 23L32 15L38 23L44 18L42 26H22L20 18Z" fill="url(#neonGrad)" opacity="0.9"/>
-                        <!-- Stylized P Letter -->
-                        <path d="M22 30H35C39.4183 30 43 33.5817 43 38C43 42.4183 39.4183 46 35 46H28V53H22V30ZM28 35V41H34.5C36.1569 41 37.5 39.6569 37.5 38C37.5 36.3431 36.1569 35 34.5 35H28Z" fill="white"/>
-                        <!-- Sparkle Dot -->
-                        <circle cx="46" cy="49" r="3" fill="#E879F9"/>
-                    </svg>
-                </div>
-                <!-- Official Floating Badge Icon -->
-                <div class="absolute bottom-0 right-0 bg-purple-600 text-white p-1.5 rounded-full border-2 border-[#090514] shadow-lg" title="Official Verified Store">
-                    <i data-lucide="badge-check" class="w-4 h-4 fill-purple-500 text-white"></i>
-                </div>
-            </div>
+ <div class="version">ANDROID APPLICATION · VERSION 1.0.0</div>
+ <div class="hero-dev">DEVELOPED BY DAVID (PIDZ)</div>
+ <h1>VYNOX</h1>
+ <div class="tagline">ONE APP. ENDLESS ENTERTAINMENT.</div>
 
-            <!-- Brand Title + Verified Pill -->
-            <div class="flex items-center justify-center gap-2 mb-2">
-                <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-purple-100 to-fuchsia-200 bg-clip-text text-transparent">
-                    Pidz Store
-                </h1>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-400/40 shadow-sm shadow-purple-500/20">
-                    <i data-lucide="shield-check" class="w-3 h-3 text-fuchsia-400"></i>
-                    Official Store
-                </span>
-            </div>
+ <p class="hero-desc">
+ Satu aplikasi untuk menikmati musik dan video favoritmu.
+ Temukan hiburan tanpa batas dengan pengalaman modern
+ dalam satu platform.
+ </p>
 
-            <!-- Subtitle / Description -->
-            <p class="text-slate-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed font-normal">
-                Pusat Layanan & Pembelian <span class="text-fuchsia-300 font-semibold">UID Cantik</span> Terpercaya. Proses Cepat, Aman & Bergaransi.
-            </p>
-        </section>
+ <a class="download"
+ href="https://www.mediafire.com/file/5kzo16s4654nvix/Vynox.apk.7z/file"
+ target="_blank" rel="noopener noreferrer">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/>
+ </svg>
+ DOWNLOAD VYNOX
+ </a>
+ <div class="small-note">VERSION 1.0.0 · OFFICIAL DOWNLOAD</div>
+ <div class="scroll">
+  SCROLL TO EXPLORE
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M12 5v14m-6-6 6 6 6-6"/>
+  </svg>
+ </div>
+</header>
 
-        <!-- Action Buttons Stack -->
-        <section class="space-y-3.5" aria-label="Tautan Utama Pidz Store">
+<div class="divider"></div>
 
-            <!-- TOMBOL 1: Website Pembelian UID Cantik (Highlighted Primary Card) -->
-            <a href="https://pidzstore.web.id" target="_blank" rel="noopener noreferrer" 
-               class="group relative block w-full rounded-2xl p-[1.5px] bg-gradient-to-r from-purple-500 via-fuchsia-500 to-indigo-500 shadow-xl shadow-purple-600/25 hover:shadow-fuchsia-500/40 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]">
-                <!-- Subtle Shimmer Overlay -->
-                <div class="relative flex items-center justify-between gap-3 bg-[#140b2e]/95 group-hover:bg-[#190e38]/95 backdrop-blur-xl rounded-[15px] p-4 transition-colors">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <!-- Icon Box -->
-                        <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 flex items-center justify-center text-white shadow-lg shadow-purple-600/40 group-hover:scale-105 transition-transform">
-                            <i data-lucide="globe" class="w-6 h-6"></i>
-                        </div>
-                        <!-- Text Content -->
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                                <span class="font-display font-bold text-white text-sm sm:text-base truncate">
-                                    Website Pembelian UID Cantik
-                                </span>
-                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow-sm">
-                                    <i data-lucide="zap" class="w-2.5 h-2.5 fill-current"></i>
-                                    Order Otomatis / Utama
-                                </span>
-                            </div>
-                            <p class="text-xs text-purple-200/80 truncate">pidzstore.web.id • Cek stok & order 24 jam</p>
-                        </div>
-                    </div>
-                    <!-- Arrow -->
-                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-white/5 group-hover:bg-fuchsia-500/20 flex items-center justify-center text-purple-300 group-hover:text-white transition-colors">
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                    </div>
-                </div>
-            </a>
+<section class="reveal">
+ <div class="section-label">01 — ABOUT APPLICATION</div>
+ <h2 class="section-title">Discover a New<br>Entertainment Experience.</h2>
+ <p class="section-desc">
+ VYNOX adalah aplikasi hiburan digital yang menyediakan layanan
+ menonton video dan mendengarkan musik dalam satu platform.
+ Dengan memanfaatkan YouTube API, Vynox memungkinkan pengguna
+ mencari dan menikmati berbagai lagu, musik, serta video dari
+ berbagai genre dengan mudah.
+ <br><br>
+ Vynox dikembangkan dengan konsep modern, praktis, dan nyaman
+ digunakan, menghadirkan pengalaman menikmati konten tanpa
+ gangguan iklan di dalam aplikasi. Dilengkapi berbagai fitur
+ seperti pencarian musik dan video, playlist, favorit, pemutar
+ musik, serta dukungan pemutaran latar belakang pada perangkat
+ yang kompatibel.
+ </p>
+</section>
 
-            <!-- TOMBOL 2: Saluran Utama WhatsApp -->
-            <a href="https://whatsapp.com/channel/0029Vb8WZbAH5JLwJzymm90G" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center justify-between gap-3 w-full rounded-2xl bg-white/[0.04] hover:bg-purple-500/15 border border-white/10 hover:border-purple-400/50 backdrop-blur-xl p-4 shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500/25 group-hover:scale-105 transition-all">
-                        <i data-lucide="megaphone" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h2 class="font-display font-bold text-slate-100 group-hover:text-white text-sm sm:text-base truncate">
-                            Saluran Utama WhatsApp
-                        </h2>
-                        <p class="text-xs text-slate-400 group-hover:text-purple-200/80 truncate">
-                            Info update stok terbaru, promo & pengumuman resmi
-                        </p>
-                    </div>
-                </div>
-                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-white/5 group-hover:bg-purple-500/20 flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                </div>
-            </a>
+<div class="divider"></div>
 
-            <!-- TOMBOL 3: Saluran Testimoni Pidz | UID CANTIK -->
-            <a href="https://whatsapp.com/channel/0029Vb8iiv7HLHQehhIl5r0Q" target="_blank" rel="noopener noreferrer"
-               class="group flex items-center justify-between gap-3 w-full rounded-2xl bg-white/[0.04] hover:bg-purple-500/15 border border-white/10 hover:border-fuchsia-400/50 backdrop-blur-xl p-4 shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/30 flex items-center justify-center text-fuchsia-400 group-hover:bg-fuchsia-500/25 group-hover:scale-105 transition-all">
-                        <i data-lucide="award" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h2 class="font-display font-bold text-slate-100 group-hover:text-white text-sm sm:text-base truncate">
-                            Saluran Testimoni Pidz | UID CANTIK
-                        </h2>
-                        <p class="text-xs text-slate-400 group-hover:text-purple-200/80 truncate">
-                            Bukti transaksi real & ulasan kepuasan pelanggan
-                        </p>
-                    </div>
-                </div>
-                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-white/5 group-hover:bg-fuchsia-500/20 flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                </div>
-            </a>
+<section class="reveal">
+ <div class="section-label">02 — FEATURES</div>
+ <h2 class="section-title">Everything You Need.</h2>
+ <p class="section-desc">Berbagai fitur untuk pengalaman hiburan yang lebih praktis.</p>
 
-            <!-- Divider Label for Admin Contacts -->
-            <div class="pt-2 pb-1 flex items-center gap-3">
-                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-purple-500/30 to-transparent"></div>
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-purple-300/70">Kontak Admin Resmi</span>
-                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-purple-500/30 to-transparent"></div>
-            </div>
+ <div class="features">
+  <div class="feature">
+   <div class="feature-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M9 18V5l12-2v13"/>
+     <circle cx="6" cy="18" r="3"/>
+     <circle cx="18" cy="16" r="3"/>
+    </svg>
+   </div>
+   <h3>Music Streaming</h3>
+   <p>Nikmati berbagai lagu dan musik dari berbagai genre.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+     <rect x="3" y="5" width="18" height="14" rx="3"/>
+     <path d="m10 9 5 3-5 3V9Z"/>
+    </svg>
+   </div>
+   <h3>Video Streaming</h3>
+   <p>Temukan dan tonton berbagai video favorit.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+     <circle cx="12" cy="12" r="9"/>
+     <path d="m5.6 5.6 12.8 12.8"/>
+    </svg>
+   </div>
+   <h3>Ad-Free Experience</h3>
+   <p>Pengalaman aplikasi tanpa iklan internal.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+     <circle cx="11" cy="11" r="7"/>
+     <path d="m20 20-4-4"/>
+    </svg>
+   </div>
+   <h3>Smart Search</h3>
+   <p>Cari musik, lagu, artis, dan video dengan mudah.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/>
+    </svg>
+   </div>
+   <h3>Favorites</h3>
+   <p>Simpan konten favorit agar mudah ditemukan kembali.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M4 14v-4a8 8 0 0 1 16 0v4"/>
+     <rect x="3" y="13" width="4" height="7" rx="2"/>
+     <rect x="17" y="13" width="4" height="7" rx="2"/>
+    </svg>
+   </div>
+   <h3>Background Playback</h3>
+   <p>Dukungan pemutaran latar belakang pada perangkat kompatibel.</p>
+  </div>
+ </div>
+</section>
 
-            <!-- TOMBOL 4: WhatsApp Admin 1 + Copy Button -->
-            <div class="group flex items-center justify-between gap-2 w-full rounded-2xl bg-white/[0.04] hover:bg-purple-500/15 border border-white/10 hover:border-purple-400/50 backdrop-blur-xl p-3.5 sm:p-4 shadow-lg transition-all duration-300">
-                <a href="https://wa.me/6285141631493" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0">
-                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300 group-hover:bg-purple-500/25 group-hover:scale-105 transition-all">
-                        <i data-lucide="headphones" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h2 class="font-display font-bold text-slate-100 group-hover:text-white text-sm sm:text-base truncate">
-                                WhatsApp Admin 1
-                            </h2>
-                            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-                                Aktif
-                            </span>
-                        </div>
-                        <p class="text-xs font-mono text-purple-200/80 truncate mt-0.5">
-                            +62 851-4163-1493
-                        </p>
-                    </div>
-                </a>
+<div class="divider"></div>
 
-                <!-- Action Buttons: Copy & Chat -->
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <button type="button" onclick="copyPhoneNumber('6285141631493', 'Admin 1')" title="Salin Nomor Admin 1"
-                            class="p-2.5 rounded-xl bg-white/5 hover:bg-purple-500/30 border border-white/10 hover:border-purple-400/50 text-slate-300 hover:text-white transition-all active:scale-90">
-                        <i data-lucide="copy" class="w-4 h-4"></i>
-                    </button>
-                    <a href="https://wa.me/6285141631493" target="_blank" rel="noopener noreferrer" title="Chat WhatsApp Admin 1"
-                       class="px-3 py-2.5 rounded-xl bg-purple-600/80 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-900/40 transition-all active:scale-95">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Chat</span>
-                    </a>
-                </div>
-            </div>
+<section class="reveal">
+ <div class="section-label">03 — APPLICATION INFORMATION</div>
+ <h2 class="section-title">Made With Passion.</h2>
 
-            <!-- TOMBOL 5: WhatsApp Admin 2 + Copy Button -->
-            <div class="group flex items-center justify-between gap-2 w-full rounded-2xl bg-white/[0.04] hover:bg-purple-500/15 border border-white/10 hover:border-purple-400/50 backdrop-blur-xl p-3.5 sm:p-4 shadow-lg transition-all duration-300">
-                <a href="https://wa.me/6285816148963" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0">
-                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 group-hover:bg-indigo-500/25 group-hover:scale-105 transition-all">
-                        <i data-lucide="headphones" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h2 class="font-display font-bold text-slate-100 group-hover:text-white text-sm sm:text-base truncate">
-                                WhatsApp Admin 2
-                            </h2>
-                            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-                                Aktif
-                            </span>
-                        </div>
-                        <p class="text-xs font-mono text-purple-200/80 truncate mt-0.5">
-                            +62 858-1614-8963
-                        </p>
-                    </div>
-                </a>
+ <div class="about-card">
+  <p>
+   Aplikasi Vynox dibuat pada tanggal 28 Desember 2026 oleh
+   David, yang lebih dikenal dengan nama Pidz. Vynox dikembangkan
+   dengan tujuan menghadirkan platform hiburan digital yang
+   menggabungkan musik dan video dalam satu aplikasi.
+  </p>
 
-                <!-- Action Buttons: Copy & Chat -->
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <button type="button" onclick="copyPhoneNumber('6285816148963', 'Admin 2')" title="Salin Nomor Admin 2"
-                            class="p-2.5 rounded-xl bg-white/5 hover:bg-purple-500/30 border border-white/10 hover:border-purple-400/50 text-slate-300 hover:text-white transition-all active:scale-90">
-                        <i data-lucide="copy" class="w-4 h-4"></i>
-                    </button>
-                    <a href="https://wa.me/6285816148963" target="_blank" rel="noopener noreferrer" title="Chat WhatsApp Admin 2"
-                       class="px-3 py-2.5 rounded-xl bg-purple-600/80 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-900/40 transition-all active:scale-95">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Chat</span>
-                    </a>
-                </div>
-            </div>
+  <div class="info">
+   <div class="info-item">
+    <small>APPLICATION</small>
+    <strong>Vynox</strong>
+   </div>
+   <div class="info-item">
+    <small>VERSION</small>
+    <strong>1.0.0</strong>
+   </div>
+   <div class="info-item">
+    <small>DEVELOPER</small>
+    <strong>David (Pidz)</strong>
+   </div>
+   <div class="info-item">
+    <small>RELEASE DATE</small>
+    <strong>28 December 2026</strong>
+   </div>
+   <div class="info-item">
+    <small>TECHNOLOGY</small>
+    <strong>HTML, CSS, JavaScript</strong>
+   </div>
+   <div class="info-item">
+    <small>API</small>
+    <strong>YouTube API</strong>
+   </div>
+  </div>
+ </div>
+</section>
 
-        </section>
+<div class="divider"></div>
 
-        <!-- Trust Badges Strip -->
-        <section class="mt-7 grid grid-cols-3 gap-2.5 text-center">
-            <div class="rounded-xl bg-white/[0.03] border border-white/5 p-2.5 backdrop-blur-sm">
-                <i data-lucide="shield" class="w-4 h-4 text-purple-400 mx-auto mb-1"></i>
-                <p class="text-[11px] font-semibold text-slate-200">100% Aman</p>
-                <p class="text-[10px] text-slate-400">Transaksi Resmi</p>
-            </div>
-            <div class="rounded-xl bg-white/[0.03] border border-white/5 p-2.5 backdrop-blur-sm">
-                <i data-lucide="zap" class="w-4 h-4 text-fuchsia-400 mx-auto mb-1"></i>
-                <p class="text-[11px] font-semibold text-slate-200">Proses Kilat</p>
-                <p class="text-[10px] text-slate-400">Sistem Otomatis</p>
-            </div>
-            <div class="rounded-xl bg-white/[0.03] border border-white/5 p-2.5 backdrop-blur-sm">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mx-auto mb-1"></i>
-                <p class="text-[11px] font-semibold text-slate-200">Terpercaya</p>
-                <p class="text-[10px] text-slate-400">Ratusan Testimoni</p>
-            </div>
-        </section>
+<section id="developer" class="reveal">
+ <div class="section-label">04 — DEVELOPER</div>
+ <h2 class="section-title">Meet The Developer.</h2>
 
-    </main>
+ <div class="developer">
+  <img class="avatar"
+   src="https://cdn.phototourl.com/anon/2026-12-28-8cd1df6a-b0be-4eaa-af9a-f6ce193e39e0.jpg"
+   alt="Foto profil David (Pidz)" loading="lazy">
+  <div>
+   <h3>David <span style="color:#888">(Pidz)</span></h3>
+   <p>Founder & Developer of Vynox</p>
+   <a class="social" href="https://www.tiktok.com/@bukaaannndapitt"
+   target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
+    </svg>
+    @bukaaannndapitt
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M7 17 17 7M7 7h10v10"/>
+    </svg>
+   </a>
+  </div>
+ </div>
+</section>
 
-    <!-- Official Footer -->
-    <footer class="relative z-10 w-full max-w-xl mx-auto px-4 pb-6 pt-2 text-center">
-        <div class="border-t border-white/10 pt-4">
-            <p class="text-xs text-slate-400">
-                &copy; <span id="current-year">2026</span> <span class="font-semibold text-purple-300">Pidz Store</span>. All Rights Reserved.
-            </p>
-            <p class="text-[11px] text-slate-500 mt-1">
-                Pastikan hanya bertransaksi melalui kontak & saluran resmi di atas.
-            </p>
-        </div>
-    </footer>
+<div class="divider"></div>
 
-    <!-- Toast Notification Container -->
-    <div id="toast" role="status" aria-live="polite"
-         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#1a0f3b]/95 border border-fuchsia-400/50 text-white shadow-2xl shadow-purple-950/80 backdrop-blur-xl">
-            <div class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
-                <i data-lucide="check" class="w-3.5 h-3.5"></i>
-            </div>
-            <span id="toast-message" class="text-xs sm:text-sm font-semibold tracking-wide">Nomor disalin!</span>
-        </div>
-    </div>
+<section class="reveal">
+ <div class="community">
+  <div class="community-icon">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+   </svg>
+  </div>
+  <h2>Join Our Community.</h2>
+  <p>
+   Dapatkan informasi terbaru, update aplikasi, dan berbagai
+   pengumuman seputar Vynox melalui saluran WhatsApp resmi.
+  </p>
+  <a href="https://whatsapp.com/channel/0029Vb8WZbAH5JLwJzymm90G"
+  target="_blank" rel="noopener noreferrer">
+   JOIN WHATSAPP CHANNEL
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 17 17 7M7 7h10v10"/>
+   </svg>
+  </a>
+ </div>
+</section>
 
-    <!-- Interactive Scripts -->
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+<div class="divider"></div>
 
-        // Set Current Year dynamically
-        document.getElementById('current-year').textContent = new Date().getFullYear();
+<section class="reveal" style="text-align:center">
+ <div class="section-label">READY TO EXPERIENCE?</div>
+ <h2 class="section-title">Your Entertainment.<br>Your Vynox.</h2>
+ <p class="section-desc" style="margin:20px auto 0">
+ Mulai pengalaman hiburanmu bersama Vynox sekarang.
+ </p>
+ <a class="download"
+ href="https://www.mediafire.com/file/5kzo16s4654nvix/Vynox.apk.7z/file"
+ target="_blank" rel="noopener noreferrer">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/>
+ </svg>
+ DOWNLOAD NOW
+ </a>
+</section>
 
-        // Toast Notification Logic
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            
-            toastMessage.textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
+<footer>
+ <strong>VYNOX</strong>
+ <p>ONE APP. ENDLESS ENTERTAINMENT.</p>
+ <p style="margin-top:12px">
+ Developer David (Pidz) · TikTok @bukaaannndapitt
+ </p>
+ <p style="margin-top:15px">
+ © 2026 Vynox. All Rights Reserved.
+ </p>
+</footer>
 
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2600);
-        }
+<script>
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
 
-        // Copy WhatsApp Number Function (iFrame-safe fallback using execCommand)
-        function copyPhoneNumber(number, adminLabel) {
-            try {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = number;
-                tempInput.setAttribute('readonly', '');
-                tempInput.style.position = 'absolute';
-                tempInput.style.left = '-9999px';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                tempInput.setSelectionRange(0, 99999);
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-
-                showToast(`Nomor disalin! (${adminLabel}: ${number})`);
-            } catch (err) {
-                showToast('Nomor disalin!');
-            }
-        }
-
-        // Share Page Function
-        function sharePortal() {
-            const shareData = {
-                title: 'Pidz Store | Official Portal',
-                text: 'Pusat Layanan & Pembelian UID Cantik Terpercaya - Pidz Store',
-                url: window.location.href
-            };
-
-            if (navigator.share) {
-                navigator.share(shareData).catch(() => {
-                    copyCurrentUrl();
-                });
-            } else {
-                copyCurrentUrl();
-            }
-        }
-
-        function copyCurrentUrl() {
-            try {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = window.location.href;
-                tempInput.setAttribute('readonly', '');
-                tempInput.style.position = 'absolute';
-                tempInput.style.left = '-9999px';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-
-                showToast('Link portal Pidz Store disalin!');
-            } catch (err) {
-                showToast('Link disalin!');
-            }
-        }
-    </script>
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+</script>
 </body>
-</html>
+</html>serve(el);
+});
+</script>
+</body>
+</html>l>
